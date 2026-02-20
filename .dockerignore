@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.hypothesis/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+README.md
+specs/
+
+# Tests
+tests/
+
+# macOS
+.DS_Store
+
+# Build
+build/
+dist/
+*.egg-info/

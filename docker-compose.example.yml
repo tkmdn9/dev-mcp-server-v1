@@ -1,0 +1,49 @@
+version: "3.8"
+
+services:
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:main
+    ports:
+      - "3111:8080"
+    volumes:
+      - openwebui:/app/backend/data
+    environment:
+      # Redmine MCPサーバーへの接続設定
+      - ENABLE_MCP_SERVERS=true
+    depends_on:
+      - redmine-mcp
+
+  playwright-mcp:
+    image: mcr.microsoft.com/playwright/mcp:latest
+    ports:
+      - "8931:8931"
+    environment:
+      - TZ=Asia/Tokyo
+      - PLAYWRIGHT_MCP_HEADLESS=true
+      - PLAYWRIGHT_MCP_PORT=8931
+    command: [
+      "--headless",
+      "--browser", "chromium",
+      "--no-sandbox",
+      "--port", "8931"
+    ]
+
+  redmine-mcp:
+    build:
+      context: ../20260218_RedmineMCP_Prac_v1
+      dockerfile: Dockerfile
+    environment:
+      - TZ=Asia/Tokyo
+      - REDMINE_URL=${REDMINE_URL:-https://your-redmine.example.com}
+      - REDMINE_API_KEY=${REDMINE_API_KEY}
+      - REDMINE_VERIFY_SSL=${REDMINE_VERIFY_SSL:-true}
+      - REDMINE_TIMEOUT=${REDMINE_TIMEOUT:-30}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys; sys.exit(0)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  openwebui:
